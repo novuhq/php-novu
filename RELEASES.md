@@ -199,3 +199,13 @@ Based on:
 - [php v3.20.0] .
 ### Releases
 - [Composer v3.20.0] https://packagist.org/packages/novuhq/novu#v3.20.0 - .
+
+## 2026-12-05 00:13:33
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [php v3.21.0] .
+### Releases
+- [Composer v3.21.0] https://packagist.org/packages/novuhq/novu#v3.21.0 - .

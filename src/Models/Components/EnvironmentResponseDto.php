@@ -72,6 +72,16 @@ class EnvironmentResponseDto
     public ?string $slug = null;
 
     /**
+     * Present while the environment requires signed subscriber tokens
+     *
+     * @var ?\novu\Models\Components\SubscriberTokensSettingsDto $subscriberTokens
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('subscriberTokens')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\SubscriberTokensSettingsDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?SubscriberTokensSettingsDto $subscriberTokens = null;
+
+    /**
      * Type of the environment
      *
      * @var ?\novu\Models\Components\EnvironmentResponseDtoType $type
@@ -89,10 +99,11 @@ class EnvironmentResponseDto
      * @param  ?array<\novu\Models\Components\ApiKeyDto>  $apiKeys
      * @param  ?string  $parentId
      * @param  ?string  $slug
+     * @param  ?\novu\Models\Components\SubscriberTokensSettingsDto  $subscriberTokens
      * @param  ?\novu\Models\Components\EnvironmentResponseDtoType  $type
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, string $organizationId, string $identifier, ?array $apiKeys = null, ?string $parentId = null, ?string $slug = null, ?EnvironmentResponseDtoType $type = null)
+    public function __construct(string $id, string $name, string $organizationId, string $identifier, ?array $apiKeys = null, ?string $parentId = null, ?string $slug = null, ?SubscriberTokensSettingsDto $subscriberTokens = null, ?EnvironmentResponseDtoType $type = null)
     {
         $this->id = $id;
         $this->name = $name;
@@ -101,6 +112,7 @@ class EnvironmentResponseDto
         $this->apiKeys = $apiKeys;
         $this->parentId = $parentId;
         $this->slug = $slug;
+        $this->subscriberTokens = $subscriberTokens;
         $this->type = $type;
     }
 }
