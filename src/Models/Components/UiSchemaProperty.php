@@ -33,20 +33,20 @@ class UiSchemaProperty
     /**
      * Placeholder for the UI Schema Property
      *
-     * @var string|float|bool|array<string, mixed>|array<string|float|bool|array<string, mixed>>|null $placeholder
+     * @var string|float|bool|array<string, mixed>|array<string|float|bool|array<string, mixed>>|\stdClass|null $placeholder
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('placeholder')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|bool|array<string, mixed>|array<string|float|bool|array<string, mixed>>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|bool|array|null $placeholder = null;
+    public string|float|bool|array|\stdClass|null $placeholder = null;
 
     /**
      * @param  \novu\Models\Components\UiComponentEnum  $component
      * @param  ?array<string, \novu\Models\Components\UiSchemaProperty>  $properties
-     * @param  string|float|bool|array<string, mixed>|array<string|float|bool|array<string, mixed>>|null  $placeholder
+     * @param  string|float|bool|array<string, mixed>|array<string|float|bool|array<string, mixed>>|\stdClass|null  $placeholder
      * @phpstan-pure
      */
-    public function __construct(UiComponentEnum $component, ?array $properties = null, string|float|bool|array|null $placeholder = null)
+    public function __construct(UiComponentEnum $component, ?array $properties = null, string|float|bool|array|\stdClass|null $placeholder = null)
     {
         $this->component = $component;
         $this->properties = $properties;

@@ -8,6 +8,7 @@
 * [list](#list) - List agent integrations
 * [update](#update) - Update an agent integration
 * [delete](#delete) - Delete an agent integration
+* [callPlatformApi](#callplatformapi) - Call the platform's API through an agent integration
 
 ## create
 
@@ -124,7 +125,7 @@ if ($response->listAgentIntegrationsResponseDto !== null) {
 
 ## update
 
-Update which integration a link points to (by integration **identifier**, not the internal _id).
+Update which integration a link points to (by integration **identifier**, not the internal _id), and which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
 
 ### Example Usage
 
@@ -144,7 +145,11 @@ $sdk = novu\Novu::builder()
     ->build();
 
 $updateAgentIntegrationRequestDto = new Components\UpdateAgentIntegrationRequestDto(
-    integrationIdentifier: '<value>',
+    platformEvents: new Components\AgentIntegrationPlatformEventsDto(
+        forward: [
+            'link_shared',
+        ],
+    ),
 );
 
 $response = $sdk->agents->integrations->update(
@@ -236,3 +241,64 @@ if ($response->statusCode === 200) {
 | Errors\ValidationErrorDto         | 422                               | application/json                  |
 | Errors\ErrorDto                   | 500                               | application/json                  |
 | Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+
+## callPlatformApi
+
+Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the integration. The platform's status and body come back unchanged. Available for agents connected through your own app, behind platform events.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="PlatformApiController_callPlatformApi" method="post" path="/v1/agents/{identifier}/integrations/{integrationIdentifier}/platform-api" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use novu;
+use novu\Models\Components;
+
+$sdk = novu\Novu::builder()
+    ->setSecurity(
+        'YOUR_SECRET_KEY_HERE'
+    )
+    ->build();
+
+$platformApiProxyRequestDto = new Components\PlatformApiProxyRequestDto(
+    method: Components\Method::Post,
+    path: '/chat.unfurl',
+);
+
+$response = $sdk->agents->integrations->callPlatformApi(
+    identifier: '<value>',
+    integrationIdentifier: '<value>',
+    platformApiProxyRequestDto: $platformApiProxyRequestDto
+
+);
+
+if ($response->platformApiProxyResponseDto !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `identifier`                                                                                   | *string*                                                                                       | :heavy_check_mark:                                                                             | Agent identifier.                                                                              |
+| `integrationIdentifier`                                                                        | *string*                                                                                       | :heavy_check_mark:                                                                             | Integration identifier.                                                                        |
+| `platformApiProxyRequestDto`                                                                   | [Components\PlatformApiProxyRequestDto](../../Models/Components/PlatformApiProxyRequestDto.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `idempotencyKey`                                                                               | *?string*                                                                                      | :heavy_minus_sign:                                                                             | A header for idempotency purposes                                                              |
+
+### Response
+
+**[?Operations\PlatformApiControllerCallPlatformApiResponse](../../Models/Operations/PlatformApiControllerCallPlatformApiResponse.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\ErrorDto                        | 414                                    | application/json                       |
+| Errors\ErrorDto                        | 400, 401, 403, 404, 405, 409, 413, 415 | application/json                       |
+| Errors\ValidationErrorDto              | 422                                    | application/json                       |
+| Errors\ErrorDto                        | 500                                    | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |

@@ -61,13 +61,8 @@ class Environments
      */
     public function create(Components\CreateEnvironmentRequestDto $createEnvironmentRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentsControllerV1CreateEnvironmentResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -214,13 +209,8 @@ class Environments
      */
     public function delete(string $environmentId, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentsControllerV1DeleteEnvironmentResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -351,13 +341,8 @@ class Environments
      */
     public function list(?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentsControllerV1ListMyEnvironmentsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -499,13 +484,8 @@ class Environments
      */
     public function update(Components\UpdateEnvironmentRequestDto $updateEnvironmentRequestDto, string $environmentId, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentsControllerV1UpdateMyEnvironmentResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -643,7 +623,7 @@ class Environments
     /**
      * Compare resources between environments
      *
-     * Compares workflows and other resources between the development and target environments, returning detailed diff information including additions, modifications, and deletions.
+     * Compares workflows and other resources between the development and target environments, returning detailed diff information including additions, modifications, and deletions. When authenticating with an API key, use the secret key of the target environment.
      *
      * @param  \novu\Models\Components\DiffEnvironmentRequestDto  $diffEnvironmentRequestDto
      * @param  string  $targetEnvironmentId
@@ -653,13 +633,8 @@ class Environments
      */
     public function diff(Components\DiffEnvironmentRequestDto $diffEnvironmentRequestDto, string $targetEnvironmentId, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentsControllerDiffEnvironmentResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -806,13 +781,8 @@ class Environments
      */
     public function getTags(string $environmentId, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentsControllerGetEnvironmentTagsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -944,7 +914,7 @@ class Environments
     /**
      * Publish resources to target environment
      *
-     * Publishes all workflows and resources from the development environment to the target environment. Optionally specify specific resources to publish or use dryRun mode to preview changes.
+     * Publishes all workflows and resources from the development environment to the target environment. Optionally specify specific resources to publish or use dryRun mode to preview changes. When authenticating with an API key, use the secret key of the target environment: an API key can only publish to its own environment, and only from the Development environment.
      *
      * @param  \novu\Models\Components\PublishEnvironmentRequestDto  $publishEnvironmentRequestDto
      * @param  string  $targetEnvironmentId
@@ -954,13 +924,8 @@ class Environments
      */
     public function publish(Components\PublishEnvironmentRequestDto $publishEnvironmentRequestDto, string $targetEnvironmentId, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentsControllerPublishEnvironmentResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

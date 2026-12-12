@@ -30,12 +30,12 @@ class TriggerSignalDto
     /**
      * Recipient(s). Accepts a subscriberId string, subscriber object, topic object, or an array of those. When omitted, Novu falls back to the conversation subscriber.
      *
-     * @var string|array<string, mixed>|array<string|array<string, mixed>>|null $to
+     * @var string|array<string, mixed>|array<string|array<string, mixed>>|\stdClass|null $to
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('to')]
     #[\Speakeasy\Serializer\Annotation\Type('string|array<string, mixed>|array<string|array<string, mixed>>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|array|null $to = null;
+    public string|array|\stdClass|null $to = null;
 
     /**
      * Arbitrary payload forwarded to the workflow.
@@ -50,11 +50,11 @@ class TriggerSignalDto
     /**
      * @param  \novu\Models\Components\TriggerSignalDtoType  $type
      * @param  string  $workflowId
-     * @param  string|array<string, mixed>|array<string|array<string, mixed>>|null  $to
+     * @param  string|array<string, mixed>|array<string|array<string, mixed>>|\stdClass|null  $to
      * @param  ?array<string, mixed>  $payload
      * @phpstan-pure
      */
-    public function __construct(TriggerSignalDtoType $type, string $workflowId, string|array|null $to = null, ?array $payload = null)
+    public function __construct(TriggerSignalDtoType $type, string $workflowId, string|array|\stdClass|null $to = null, ?array $payload = null)
     {
         $this->type = $type;
         $this->workflowId = $workflowId;
