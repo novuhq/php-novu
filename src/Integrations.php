@@ -60,13 +60,8 @@ class Integrations
      */
     public function integrationsControllerAutoConfigureIntegration(string $integrationId, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerAutoConfigureIntegrationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -207,13 +202,8 @@ class Integrations
      */
     public function integrationsControllerConfigureIntegrationWebhook(string $integrationIdentifier, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerConfigureIntegrationWebhookResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -355,13 +345,8 @@ class Integrations
      */
     public function create(Components\CreateIntegrationRequestDto $createIntegrationRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerCreateIntegrationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -508,13 +493,8 @@ class Integrations
      */
     public function createMobileLink(Components\IssueIntegrationMobileLinkRequestDto $issueIntegrationMobileLinkRequestDto, string $integrationIdentifier, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerCreateIntegrationMobileLinkResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -653,7 +633,6 @@ class Integrations
      * Generate OAuth URL for a workspace/tenant connection
      *
      * Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace install, MS Teams admin consent, or Webex integration authorization).
-     *
      *     The generated URL expires after 5 minutes.
      *
      * @param  \novu\Models\Components\GenerateConnectOauthUrlRequestDto  $generateConnectOauthUrlRequestDto
@@ -663,13 +642,8 @@ class Integrations
      */
     public function generateConnectOAuthUrl(Components\GenerateConnectOauthUrlRequestDto $generateConnectOauthUrlRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerGenerateConnectOAuthUrlResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -807,7 +781,6 @@ class Integrations
      * Generate OAuth URL to link a subscriber user identity
      *
      * Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS Teams user OID, or Webex person).
-     *
      *     The generated URL expires after 5 minutes.
      *
      * @param  \novu\Models\Components\GenerateLinkUserOauthUrlRequestDto  $generateLinkUserOauthUrlRequestDto
@@ -817,13 +790,8 @@ class Integrations
      */
     public function generateLinkUserOAuthUrl(Components\GenerateLinkUserOauthUrlRequestDto $generateLinkUserOauthUrlRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerGenerateLinkUserOAuthUrlResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -968,13 +936,8 @@ class Integrations
      */
     public function listActive(?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerGetActiveIntegrationsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -1119,13 +1082,8 @@ class Integrations
     public function generateChatOAuthUrl(Components\GenerateChatOauthUrlRequestDto $generateChatOauthUrlRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerGetChatOAuthUrlResponse
     {
         trigger_error('Method '.__METHOD__.' is deprecated', E_USER_DEPRECATED);
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -1271,13 +1229,8 @@ class Integrations
      */
     public function linkChannelEndpoint(Components\LinkChannelEndpointRequestDto $linkChannelEndpointRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerLinkChannelEndpointResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -1422,13 +1375,8 @@ class Integrations
      */
     public function list(?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerListIntegrationsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -1569,13 +1517,8 @@ class Integrations
      */
     public function delete(string $integrationId, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerRemoveIntegrationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -1719,13 +1662,8 @@ class Integrations
      */
     public function setAsPrimary(string $integrationId, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerSetIntegrationAsPrimaryResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -1868,13 +1806,8 @@ class Integrations
      */
     public function update(Components\UpdateIntegrationRequestDto $updateIntegrationRequestDto, string $integrationId, ?string $idempotencyKey = null, ?Options $options = null): Operations\IntegrationsControllerUpdateIntegrationByIdResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

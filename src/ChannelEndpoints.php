@@ -61,13 +61,8 @@ class ChannelEndpoints
      */
     public function create(Components\CreateSlackChannelEndpointDto|Components\CreateSlackUserEndpointDto|Components\CreateWebhookEndpointDto|Components\CreatePhoneEndpointDto|Components\CreateMsTeamsChannelEndpointDto|Components\CreateMsTeamsUserEndpointDto|Components\CreateTelegramChatEndpointDto|Components\CreateWebexRoomEndpointDto|Components\CreateWebexPersonEndpointDto|Components\CreateLineUserEndpointDto|Components\CreatePagerDutyServiceEndpointDto|Components\CreateOpsgenieIntegrationEndpointDto|Components\CreateGrafanaOnCallIntegrationEndpointDto|Components\CreateToolWebhookEndpointDto $requestBody, ?string $idempotencyKey = null, ?Options $options = null): Operations\ChannelEndpointsControllerCreateChannelEndpointResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -218,13 +213,8 @@ class ChannelEndpoints
      */
     public function delete(string $identifier, ?string $idempotencyKey = null, ?Options $options = null): Operations\ChannelEndpointsControllerDeleteChannelEndpointResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -360,13 +350,8 @@ class ChannelEndpoints
      */
     public function retrieve(string $identifier, ?string $idempotencyKey = null, ?Options $options = null): Operations\ChannelEndpointsControllerGetChannelEndpointResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -511,13 +496,8 @@ class ChannelEndpoints
      */
     public function list(?Operations\ChannelEndpointsControllerListChannelEndpointsRequest $request = null, ?Options $options = null): Operations\ChannelEndpointsControllerListChannelEndpointsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -663,13 +643,8 @@ class ChannelEndpoints
      */
     public function update(Components\UpdateChannelEndpointRequestDto $updateChannelEndpointRequestDto, string $identifier, ?string $idempotencyKey = null, ?Options $options = null): Operations\ChannelEndpointsControllerUpdateChannelEndpointResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

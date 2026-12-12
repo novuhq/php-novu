@@ -177,7 +177,6 @@ class Novu
      * Broadcast event to all
      *
      * Trigger a broadcast event to all existing subscribers, could be used to send announcements, etc.
-     *
      *       In the future could be used to trigger events to a subset of subscribers based on defined filters.
      *
      * @param  \novu\Models\Components\TriggerEventToAllRequestDto  $triggerEventToAllRequestDto
@@ -187,13 +186,8 @@ class Novu
      */
     public function triggerBroadcast(Components\TriggerEventToAllRequestDto $triggerEventToAllRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\EventsControllerBroadcastEventToAllResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -353,13 +347,8 @@ class Novu
      */
     public function cancel(string $transactionId, ?string $idempotencyKey = null, ?Options $options = null): Operations\EventsControllerCancelResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -491,6 +480,7 @@ class Novu
     /**
      * Trigger event
      *
+     *
      *     Trigger event is the main (and only) way to send notifications to subscribers. The trigger identifier is used to match the particular workflow associated with it. Maximum number of recipients can be 100. Additional information can be passed according the body interface below.
      *     To prevent duplicate triggers, you can optionally pass a **transactionId** in the request body. If the same **transactionId** is used again, the trigger will be ignored. The retention period depends on your billing tier.
      *
@@ -501,13 +491,8 @@ class Novu
      */
     public function trigger(Components\TriggerEventRequestDto $triggerEventRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\EventsControllerTriggerResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -667,13 +652,8 @@ class Novu
      */
     public function triggerBulk(Components\BulkTriggerEventDto $bulkTriggerEventDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\EventsControllerTriggerBulkResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

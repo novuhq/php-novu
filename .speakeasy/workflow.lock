@@ -1,20 +1,20 @@
-speakeasyVersion: 1.809.0
+speakeasyVersion: 1.814.3
 sources:
     novu-OAS:
         sourceNamespace: novu-oas
-        sourceRevisionDigest: sha256:bbdf9a689d019bad0ca08a404325ce308894ad000f6e6e1e16c5c9d22a3cac26
-        sourceBlobDigest: sha256:f8054b54c70c2ac787725167eb9fc6b1b71c8da76bdd8314c6c17664b357ee5f
+        sourceRevisionDigest: sha256:a9e5d5a8b46a41b40f992ba23bf6388aecd026772308ff25559e2f6b916cd00b
+        sourceBlobDigest: sha256:472e8aff0ca33168bb77142804418b50993ef8ebaaa1d73deeae43747135fa51
         tags:
             - latest
-            - 3.19.2
+            - 3.21.0
 targets:
     novu:
         source: novu-OAS
         sourceNamespace: novu-oas
-        sourceRevisionDigest: sha256:bbdf9a689d019bad0ca08a404325ce308894ad000f6e6e1e16c5c9d22a3cac26
-        sourceBlobDigest: sha256:f8054b54c70c2ac787725167eb9fc6b1b71c8da76bdd8314c6c17664b357ee5f
+        sourceRevisionDigest: sha256:a9e5d5a8b46a41b40f992ba23bf6388aecd026772308ff25559e2f6b916cd00b
+        sourceBlobDigest: sha256:472e8aff0ca33168bb77142804418b50993ef8ebaaa1d73deeae43747135fa51
         codeSamplesNamespace: novu-oas-php-code-samples
-        codeSamplesRevisionDigest: sha256:f0e31f2d5d3083a1177f42c65122ad62930e47ad7120890ae03b9be85d998500
+        codeSamplesRevisionDigest: sha256:cab87ef37cdf5f2d2faf934ec8066945eff8d823ebeeb2b6bef86d1e15b6b17a
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

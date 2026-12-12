@@ -63,6 +63,16 @@ class AgentIntegrationResponseDto
     public string $updatedAt;
 
     /**
+     * Platform events forwarded to the agent bridge. Absent when none are configured.
+     *
+     * @var ?\novu\Models\Components\AgentIntegrationResponsePlatformEventsDto $platformEvents
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('platformEvents')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\AgentIntegrationResponsePlatformEventsDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?AgentIntegrationResponsePlatformEventsDto $platformEvents = null;
+
+    /**
      * Cloud only. `true` when this channel type (provider) falls outside the organization plan active-channel limit (by connection order). Active channels are counted per channel type, so multiple integrations of the same provider (e.g. several Slack workspaces) count as a single active channel. Over-limit channels keep their configuration but the agent will not respond on them until the plan is upgraded or older channel types are disconnected.
      *
      * @var ?bool $exceedsPlanLimit
@@ -98,12 +108,13 @@ class AgentIntegrationResponseDto
      * @param  string  $organizationId
      * @param  string  $createdAt
      * @param  string  $updatedAt
+     * @param  ?\novu\Models\Components\AgentIntegrationResponsePlatformEventsDto  $platformEvents
      * @param  ?bool  $exceedsPlanLimit
      * @param  ?bool  $hasChannelEndpoints
      * @param  ?\novu\Models\Components\ConnectedAt  $connectedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, string $agentId, AgentIntegrationResponseIntegrationDto $integration, string $environmentId, string $organizationId, string $createdAt, string $updatedAt, ?bool $exceedsPlanLimit = null, ?bool $hasChannelEndpoints = null, ?ConnectedAt $connectedAt = null)
+    public function __construct(string $id, string $agentId, AgentIntegrationResponseIntegrationDto $integration, string $environmentId, string $organizationId, string $createdAt, string $updatedAt, ?AgentIntegrationResponsePlatformEventsDto $platformEvents = null, ?bool $exceedsPlanLimit = null, ?bool $hasChannelEndpoints = null, ?ConnectedAt $connectedAt = null)
     {
         $this->id = $id;
         $this->agentId = $agentId;
@@ -112,6 +123,7 @@ class AgentIntegrationResponseDto
         $this->organizationId = $organizationId;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
+        $this->platformEvents = $platformEvents;
         $this->exceedsPlanLimit = $exceedsPlanLimit;
         $this->hasChannelEndpoints = $hasChannelEndpoints;
         $this->connectedAt = $connectedAt;
