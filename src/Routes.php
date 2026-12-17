@@ -60,13 +60,8 @@ class Routes
      */
     public function create(Components\DomainRouteDto $domainRouteDto, string $domain, ?string $idempotencyKey = null, ?Options $options = null): Operations\DomainsControllerCreateDomainRouteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -214,13 +209,8 @@ class Routes
      */
     public function delete(string $domain, string $address, ?string $idempotencyKey = null, ?Options $options = null): Operations\DomainsControllerDeleteDomainRouteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -353,13 +343,8 @@ class Routes
      */
     public function retrieve(string $domain, string $address, ?string $idempotencyKey = null, ?Options $options = null): Operations\DomainsControllerGetDomainRouteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -500,13 +485,8 @@ class Routes
      */
     public function list(Operations\DomainsControllerListDomainRoutesRequest $request, ?Options $options = null): Operations\DomainsControllerListDomainRoutesResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -648,13 +628,8 @@ class Routes
      */
     public function test(Components\TestDomainRouteDto $testDomainRouteDto, string $domain, string $address, ?string $idempotencyKey = null, ?Options $options = null): Operations\DomainsControllerTestDomainRouteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -804,13 +779,8 @@ class Routes
      */
     public function update(Components\UpdateDomainRouteDto $updateDomainRouteDto, string $domain, string $address, ?string $idempotencyKey = null, ?Options $options = null): Operations\DomainsControllerUpdateDomainRouteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

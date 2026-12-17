@@ -60,13 +60,8 @@ class Notifications
      */
     public function get(string $notificationId, ?string $idempotencyKey = null, ?Options $options = null): Operations\NotificationsControllerGetNotificationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -209,13 +204,8 @@ class Notifications
      */
     public function list(?Operations\NotificationsControllerListNotificationsRequest $request = null, ?Options $options = null): Operations\NotificationsControllerListNotificationsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

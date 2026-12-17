@@ -59,13 +59,8 @@ class EnvironmentVariables
      */
     public function create(Components\CreateEnvironmentVariableRequestDto $createEnvironmentVariableRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentVariablesControllerCreateEnvironmentVariableResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -211,13 +206,8 @@ class EnvironmentVariables
      */
     public function delete(string $variableKey, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentVariablesControllerDeleteEnvironmentVariableResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -348,13 +338,8 @@ class EnvironmentVariables
      */
     public function retrieve(string $variableKey, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentVariablesControllerGetEnvironmentVariableResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -495,13 +480,8 @@ class EnvironmentVariables
      */
     public function usage(string $variableKey, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentVariablesControllerGetEnvironmentVariableUsageResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -642,13 +622,8 @@ class EnvironmentVariables
      */
     public function list(?string $search = null, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentVariablesControllerListEnvironmentVariablesResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -793,13 +768,8 @@ class EnvironmentVariables
      */
     public function update(Components\UpdateEnvironmentVariableRequestDto $updateEnvironmentVariableRequestDto, string $variableKey, ?string $idempotencyKey = null, ?Options $options = null): Operations\EnvironmentVariablesControllerUpdateEnvironmentVariableResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

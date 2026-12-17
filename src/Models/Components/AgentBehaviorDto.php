@@ -12,7 +12,7 @@ namespace novu\Models\Components;
 class AgentBehaviorDto
 {
     /**
-     * Controls whether the agent accepts inbound messages from senders not yet linked to a subscriber, across all channels. "open" on managed agents auto-creates a lightweight subscriber so the agent can reply; on custom-code / self-hosted agents, the turn is forwarded to the bridge with a null subscriber. "restricted" rejects unknown senders with a managed denial reply (any runtime). Optional on update (partial PATCH). Persisted agents always have a value — managed create defaults to "open"; self-hosted create defaults to "restricted".
+     * Controls whether the agent accepts inbound messages from senders not yet linked to a subscriber, across all channels. "open" on managed agents auto-creates a lightweight subscriber so the agent can reply; on custom-code / self-hosted agents, the turn is forwarded to the bridge with a null subscriber. "restricted" rejects unknown senders with a managed denial reply (any runtime). "rule" requires a known subscriber and accessRule must evaluate truthy for every message, edit, delete, click and reaction; unknown senders, an invalid rule and an evaluation error are refused; a missing field evaluates as JSON Logic says. Optional on update (partial PATCH). Persisted agents always have a value — managed create defaults to "open"; self-hosted create defaults to "restricted".
      *
      * @var ?\novu\Models\Components\SubscriberAccess $subscriberAccess
      */
@@ -20,6 +20,25 @@ class AgentBehaviorDto
     #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\SubscriberAccess|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?SubscriberAccess $subscriberAccess = null;
+
+    /**
+     * JSON Logic rule evaluated over subscriber.*, context.* and channel.platform when subscriberAccess is "rule". channel.platform is the platform the message arrives on: slack, whatsapp, teams, email, telegram, sendblue, photon_imessage, web_chat. Present only when subscriberAccess is "rule". A missing field evaluates as JSON Logic says, so `null` is less than any positive number. "==" and "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most 32 levels deep.
+     *
+     * @var ?array<string, mixed> $accessRule
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('accessRule')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string, mixed>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $accessRule = null;
+
+    /**
+     * Message sent the first time someone opens the agent on a channel that reports it (today: the Slack Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the current value. Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to null to turn it off.
+     *
+     * @var ?string $welcomeMessage
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('welcomeMessage')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $welcomeMessage = null;
 
     /**
      * Acknowledge incoming messages. On platforms that support a native typing indicator (e.g. Slack, WhatsApp, Microsoft Teams, Telegram), shows a "Typing…" indicator while the agent processes the message. On platforms that do not (e.g. Email), reacts with an "eyes" emoji to the first inbound message in a thread. Default: true
@@ -52,13 +71,17 @@ class AgentBehaviorDto
     /**
      * @param  ?bool  $acknowledgeOnReceived
      * @param  ?\novu\Models\Components\SubscriberAccess  $subscriberAccess
+     * @param  ?array<string, mixed>  $accessRule
      * @param  ?\novu\Models\Components\ReplyPolicy  $replyPolicy
      * @param  ?string  $reactionOnResolved
+     * @param  ?string  $welcomeMessage
      * @phpstan-pure
      */
-    public function __construct(?SubscriberAccess $subscriberAccess = null, ?bool $acknowledgeOnReceived = true, ?ReplyPolicy $replyPolicy = ReplyPolicy::AutoReply, ?string $reactionOnResolved = 'check')
+    public function __construct(?SubscriberAccess $subscriberAccess = null, ?array $accessRule = null, ?string $welcomeMessage = null, ?bool $acknowledgeOnReceived = true, ?ReplyPolicy $replyPolicy = ReplyPolicy::AutoReply, ?string $reactionOnResolved = 'check')
     {
         $this->subscriberAccess = $subscriberAccess;
+        $this->accessRule = $accessRule;
+        $this->welcomeMessage = $welcomeMessage;
         $this->acknowledgeOnReceived = $acknowledgeOnReceived;
         $this->replyPolicy = $replyPolicy;
         $this->reactionOnResolved = $reactionOnResolved;

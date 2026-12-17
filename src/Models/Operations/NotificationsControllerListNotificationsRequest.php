@@ -56,7 +56,7 @@ class NotificationsControllerListNotificationsRequest
     /**
      * Array of severity levels or a single severity level
      *
-     * @var ?array<string> $severity
+     * @var ?array<\novu\Models\Operations\NotificationsControllerListNotificationsQueryParamSeverity> $severity
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=severity')]
     public ?array $severity = null;
@@ -139,7 +139,7 @@ class NotificationsControllerListNotificationsRequest
      * @param  ?array<string>  $emails
      * @param  ?string  $search
      * @param  ?array<string>  $subscriberIds
-     * @param  ?array<string>  $severity
+     * @param  ?array<\novu\Models\Operations\NotificationsControllerListNotificationsQueryParamSeverity>  $severity
      * @param  ?float  $page
      * @param  ?float  $limit
      * @param  ?string  $transactionId

@@ -32,20 +32,20 @@ class ToolWebhookEndpointDto
     /**
      * Optional HTTP method override for this webhook. Defaults to the integration-level method.
      *
-     * @var ?\novu\Models\Components\Method $method
+     * @var ?\novu\Models\Components\ToolWebhookEndpointDtoMethod $method
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('method')]
-    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\Method|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\ToolWebhookEndpointDtoMethod|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?Method $method = null;
+    public ?ToolWebhookEndpointDtoMethod $method = null;
 
     /**
      * @param  string  $url
      * @param  ?array<string, string>  $headers
-     * @param  ?\novu\Models\Components\Method  $method
+     * @param  ?\novu\Models\Components\ToolWebhookEndpointDtoMethod  $method
      * @phpstan-pure
      */
-    public function __construct(string $url, ?Method $method = null, ?array $headers = null)
+    public function __construct(string $url, ?ToolWebhookEndpointDtoMethod $method = null, ?array $headers = null)
     {
         $this->url = $url;
         $this->headers = $headers;

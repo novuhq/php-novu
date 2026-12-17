@@ -18,12 +18,18 @@ use Speakeasy\Serializer\DeserializationContext;
 class Activity
 {
     private SDKConfiguration $sdkConfiguration;
+    public Requests $requests;
+
+    public WorkflowRuns $workflowRuns;
+
     /**
      * @param  SDKConfiguration  $sdkConfig
      */
     public function __construct(public SDKConfiguration $sdkConfig)
     {
         $this->sdkConfiguration = $sdkConfig;
+        $this->requests = new Requests($this->sdkConfiguration);
+        $this->workflowRuns = new WorkflowRuns($this->sdkConfiguration);
     }
     /**
      * @param  string  $baseUrl
@@ -60,13 +66,8 @@ class Activity
      */
     public function track(array $requestBody, string $environmentId, string $integrationId, ?string $idempotencyKey = null, ?Options $options = null): Operations\InboundWebhooksControllerHandleWebhookResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

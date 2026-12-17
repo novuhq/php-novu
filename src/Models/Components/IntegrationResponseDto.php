@@ -154,6 +154,16 @@ class IntegrationResponseDto
     public ?array $conditions = null;
 
     /**
+     * Set when the last connection test of the saved credentials was rejected by the provider. Removed once a later test passes or the credentials change.
+     *
+     * @var ?\novu\Models\Components\IntegrationVerificationErrorDto $verificationError
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('verificationError')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\IntegrationVerificationErrorDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?IntegrationVerificationErrorDto $verificationError = null;
+
+    /**
      * JSONLogic used at send time to select this integration. Takes precedence over `conditions`.
      *
      * @var ?array<string, mixed> $rules
@@ -180,10 +190,11 @@ class IntegrationResponseDto
      * @param  ?string  $deletedAt
      * @param  ?string  $deletedBy
      * @param  ?array<\novu\Models\Components\StepFilterDto>  $conditions
+     * @param  ?\novu\Models\Components\IntegrationVerificationErrorDto  $verificationError
      * @param  ?array<string, mixed>  $rules
      * @phpstan-pure
      */
-    public function __construct(string $environmentId, string $organizationId, string $name, string $identifier, string $providerId, bool $active, bool $deleted, bool $primary, ?string $id = null, ?IntegrationResponseDtoChannel $channel = null, ?IntegrationResponseDtoKind $kind = null, ?CredentialsDto $credentials = null, ?ConfigurationsDto $configurations = null, ?string $deletedAt = null, ?string $deletedBy = null, ?array $conditions = null, ?array $rules = null)
+    public function __construct(string $environmentId, string $organizationId, string $name, string $identifier, string $providerId, bool $active, bool $deleted, bool $primary, ?string $id = null, ?IntegrationResponseDtoChannel $channel = null, ?IntegrationResponseDtoKind $kind = null, ?CredentialsDto $credentials = null, ?ConfigurationsDto $configurations = null, ?string $deletedAt = null, ?string $deletedBy = null, ?array $conditions = null, ?IntegrationVerificationErrorDto $verificationError = null, ?array $rules = null)
     {
         $this->environmentId = $environmentId;
         $this->organizationId = $organizationId;
@@ -201,6 +212,7 @@ class IntegrationResponseDto
         $this->deletedAt = $deletedAt;
         $this->deletedBy = $deletedBy;
         $this->conditions = $conditions;
+        $this->verificationError = $verificationError;
         $this->rules = $rules;
     }
 }

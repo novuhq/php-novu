@@ -59,13 +59,8 @@ class ChannelConnections
      */
     public function create(Components\CreateChannelConnectionRequestDto $createChannelConnectionRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\ChannelConnectionsControllerCreateChannelConnectionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -211,13 +206,8 @@ class ChannelConnections
      */
     public function delete(string $identifier, ?string $idempotencyKey = null, ?Options $options = null): Operations\ChannelConnectionsControllerDeleteChannelConnectionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -348,13 +338,8 @@ class ChannelConnections
      */
     public function retrieve(string $identifier, ?string $idempotencyKey = null, ?Options $options = null): Operations\ChannelConnectionsControllerGetChannelConnectionByIdentifierResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -494,13 +479,8 @@ class ChannelConnections
      */
     public function list(?Operations\ChannelConnectionsControllerListChannelConnectionsRequest $request = null, ?Options $options = null): Operations\ChannelConnectionsControllerListChannelConnectionsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -641,13 +621,8 @@ class ChannelConnections
      */
     public function update(Components\UpdateChannelConnectionRequestDto $updateChannelConnectionRequestDto, string $identifier, ?string $idempotencyKey = null, ?Options $options = null): Operations\ChannelConnectionsControllerUpdateChannelConnectionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
