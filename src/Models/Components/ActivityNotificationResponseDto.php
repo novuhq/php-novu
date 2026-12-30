@@ -139,6 +139,16 @@ class ActivityNotificationResponseDto
     public ?array $payload = null;
 
     /**
+     * Trigger overrides of the notification, as passed to the original workflow trigger
+     *
+     * @var ?array<string, mixed> $overrides
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('overrides')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string, mixed>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $overrides = null;
+
+    /**
      * Tags associated with the notification
      *
      * @var ?array<string> $tags
@@ -208,6 +218,16 @@ class ActivityNotificationResponseDto
     public ?array $contextKeys = null;
 
     /**
+     * Present when values were hidden or filtered.
+     *
+     * @var ?\novu\Models\Components\RedactionNoteDto $redaction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('redaction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\RedactionNoteDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?RedactionNoteDto $redaction = null;
+
+    /**
      * @param  string  $environmentId
      * @param  string  $organizationId
      * @param  string  $subscriberId
@@ -222,6 +242,7 @@ class ActivityNotificationResponseDto
      * @param  ?\novu\Models\Components\ActivityNotificationTemplateResponseDto  $template
      * @param  ?array<\novu\Models\Components\ActivityNotificationJobResponseDto>  $jobs
      * @param  ?array<string, mixed>  $payload
+     * @param  ?array<string, mixed>  $overrides
      * @param  ?array<string>  $tags
      * @param  ?array<string, mixed>  $controls
      * @param  ?array<string, mixed>  $to
@@ -229,9 +250,10 @@ class ActivityNotificationResponseDto
      * @param  ?\novu\Models\Components\SeverityLevelEnum  $severity
      * @param  ?bool  $critical
      * @param  ?array<string>  $contextKeys
+     * @param  ?\novu\Models\Components\RedactionNoteDto  $redaction
      * @phpstan-pure
      */
-    public function __construct(string $environmentId, string $organizationId, string $subscriberId, string $transactionId, ?string $id = null, ?string $templateId = null, ?string $digestedNotificationId = null, ?string $createdAt = null, ?string $updatedAt = null, ?array $channels = null, ?ActivityNotificationSubscriberResponseDto $subscriber = null, ?ActivityNotificationTemplateResponseDto $template = null, ?array $jobs = null, ?array $payload = null, ?array $tags = null, ?array $controls = null, ?array $to = null, ?array $topics = null, ?SeverityLevelEnum $severity = null, ?bool $critical = null, ?array $contextKeys = null)
+    public function __construct(string $environmentId, string $organizationId, string $subscriberId, string $transactionId, ?string $id = null, ?string $templateId = null, ?string $digestedNotificationId = null, ?string $createdAt = null, ?string $updatedAt = null, ?array $channels = null, ?ActivityNotificationSubscriberResponseDto $subscriber = null, ?ActivityNotificationTemplateResponseDto $template = null, ?array $jobs = null, ?array $payload = null, ?array $overrides = null, ?array $tags = null, ?array $controls = null, ?array $to = null, ?array $topics = null, ?SeverityLevelEnum $severity = null, ?bool $critical = null, ?array $contextKeys = null, ?RedactionNoteDto $redaction = null)
     {
         $this->environmentId = $environmentId;
         $this->organizationId = $organizationId;
@@ -247,6 +269,7 @@ class ActivityNotificationResponseDto
         $this->template = $template;
         $this->jobs = $jobs;
         $this->payload = $payload;
+        $this->overrides = $overrides;
         $this->tags = $tags;
         $this->controls = $controls;
         $this->to = $to;
@@ -254,5 +277,6 @@ class ActivityNotificationResponseDto
         $this->severity = $severity;
         $this->critical = $critical;
         $this->contextKeys = $contextKeys;
+        $this->redaction = $redaction;
     }
 }

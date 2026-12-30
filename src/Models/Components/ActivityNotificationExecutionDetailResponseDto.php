@@ -81,7 +81,7 @@ class ActivityNotificationExecutionDetailResponseDto
     public ?ProvidersIdEnum $providerId = null;
 
     /**
-     * Raw data of the execution
+     * Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider credentials.
      *
      * @var ?string $raw
      */

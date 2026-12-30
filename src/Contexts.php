@@ -51,7 +51,6 @@ class Contexts
      * Create a context
      *
      * Create a new context with the specified type, id, and data. Returns 409 if context already exists.
-     *
      *       **type** and **id** are required fields, **data** is optional, if the context already exists, it returns the 409 response
      *
      * @param  \novu\Models\Components\CreateContextRequestDto  $createContextRequestDto
@@ -61,13 +60,8 @@ class Contexts
      */
     public function create(Components\CreateContextRequestDto $createContextRequestDto, ?string $idempotencyKey = null, ?Options $options = null): Operations\ContextsControllerCreateContextResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -215,13 +209,8 @@ class Contexts
      */
     public function delete(string $id, string $type, ?string $idempotencyKey = null, ?Options $options = null): Operations\ContextsControllerDeleteContextResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -355,13 +344,8 @@ class Contexts
      */
     public function retrieve(string $id, string $type, ?string $idempotencyKey = null, ?Options $options = null): Operations\ContextsControllerGetContextResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -495,7 +479,6 @@ class Contexts
      * List all contexts
      *
      * Retrieve a paginated list of all contexts, optionally filtered by type and key pattern.
-     *
      *       **type** and **id** are optional fields, if provided, only contexts with the matching type and id will be returned.
      *       **search** is an optional field, if provided, only contexts with the matching key pattern will be returned.
      *       Checkout all possible parameters in the query section below for more details
@@ -506,13 +489,8 @@ class Contexts
      */
     public function list(?Operations\ContextsControllerListContextsRequest $request = null, ?Options $options = null): Operations\ContextsControllerListContextsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -656,13 +634,8 @@ class Contexts
      */
     public function update(Components\UpdateContextRequestDto $updateContextRequestDto, string $id, string $type, ?string $idempotencyKey = null, ?Options $options = null): Operations\ContextsControllerUpdateContextResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

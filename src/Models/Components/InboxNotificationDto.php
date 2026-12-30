@@ -190,6 +190,16 @@ class InboxNotificationDto
     public ?NotificationWorkflowDto $workflow = null;
 
     /**
+     * Present when values were hidden or filtered.
+     *
+     * @var ?\novu\Models\Components\RedactionNoteDto $redaction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('redaction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\RedactionNoteDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?RedactionNoteDto $redaction = null;
+
+    /**
      * ISO timestamp when the notification will be unsnoozed
      *
      * @var ?string $snoozedUntil
@@ -246,13 +256,14 @@ class InboxNotificationDto
      * @param  ?array<string, mixed>  $data
      * @param  ?\novu\Models\Components\RedirectDto  $redirect
      * @param  ?\novu\Models\Components\NotificationWorkflowDto  $workflow
+     * @param  ?\novu\Models\Components\RedactionNoteDto  $redaction
      * @param  ?string  $snoozedUntil
      * @param  ?string  $readAt
      * @param  ?string  $firstSeenAt
      * @param  ?string  $archivedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, string $transactionId, string $body, InboxSubscriberResponseDto $to, bool $isRead, bool $isSeen, bool $isArchived, bool $isSnoozed, string $createdAt, ChannelTypeEnum $channelType, SeverityLevelEnum $severity, ?string $subject = null, ?array $deliveredAt = null, ?string $avatar = null, ?InboxActionDto $primaryAction = null, ?InboxActionDto $secondaryAction = null, ?array $tags = null, ?array $data = null, ?RedirectDto $redirect = null, ?NotificationWorkflowDto $workflow = null, ?string $snoozedUntil = null, ?string $readAt = null, ?string $firstSeenAt = null, ?string $archivedAt = null)
+    public function __construct(string $id, string $transactionId, string $body, InboxSubscriberResponseDto $to, bool $isRead, bool $isSeen, bool $isArchived, bool $isSnoozed, string $createdAt, ChannelTypeEnum $channelType, SeverityLevelEnum $severity, ?string $subject = null, ?array $deliveredAt = null, ?string $avatar = null, ?InboxActionDto $primaryAction = null, ?InboxActionDto $secondaryAction = null, ?array $tags = null, ?array $data = null, ?RedirectDto $redirect = null, ?NotificationWorkflowDto $workflow = null, ?RedactionNoteDto $redaction = null, ?string $snoozedUntil = null, ?string $readAt = null, ?string $firstSeenAt = null, ?string $archivedAt = null)
     {
         $this->id = $id;
         $this->transactionId = $transactionId;
@@ -274,6 +285,7 @@ class InboxNotificationDto
         $this->data = $data;
         $this->redirect = $redirect;
         $this->workflow = $workflow;
+        $this->redaction = $redaction;
         $this->snoozedUntil = $snoozedUntil;
         $this->readAt = $readAt;
         $this->firstSeenAt = $firstSeenAt;

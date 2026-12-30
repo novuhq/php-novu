@@ -526,7 +526,6 @@ if ($response->integrationResponseDtos !== null) {
 ## generateConnectOAuthUrl
 
 Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace install, MS Teams admin consent, or Webex integration authorization).
-
     The generated URL expires after 5 minutes.
 
 ### Example Usage
@@ -656,7 +655,6 @@ if ($response->linkChannelEndpointResponseDto !== null) {
 ## generateLinkUserOAuthUrl
 
 Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS Teams user OID, or Webex person).
-
     The generated URL expires after 5 minutes.
 
 ### Example Usage

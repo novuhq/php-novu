@@ -114,6 +114,15 @@ class ActivityNotificationStepResponseDto
     public ?string $name = null;
 
     /**
+     * The step identifier within its workflow, e.g. email-step
+     *
+     * @var ?string $stepId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stepId')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $stepId = null;
+
+    /**
      * The unique identifier for the parent step
      *
      * @var ?string $parentId
@@ -134,10 +143,11 @@ class ActivityNotificationStepResponseDto
      * @param  ?\novu\Models\Components\MessageTemplateDto  $template
      * @param  ?array<\novu\Models\Components\ActivityNotificationStepResponseDto>  $variants
      * @param  ?string  $name
+     * @param  ?string  $stepId
      * @param  ?string  $parentId
      * @phpstan-pure
      */
-    public function __construct(string $id, bool $active, array $filters, string $templateId, ?ActivityNotificationStepResponseDtoReplyCallback $replyCallback = null, ?array $controlVariables = null, ?ActivityNotificationStepResponseDtoMetadata $metadata = null, ?Issues $issues = null, ?MessageTemplateDto $template = null, ?array $variants = null, ?string $name = null, ?string $parentId = null)
+    public function __construct(string $id, bool $active, array $filters, string $templateId, ?ActivityNotificationStepResponseDtoReplyCallback $replyCallback = null, ?array $controlVariables = null, ?ActivityNotificationStepResponseDtoMetadata $metadata = null, ?Issues $issues = null, ?MessageTemplateDto $template = null, ?array $variants = null, ?string $name = null, ?string $stepId = null, ?string $parentId = null)
     {
         $this->id = $id;
         $this->active = $active;
@@ -150,6 +160,7 @@ class ActivityNotificationStepResponseDto
         $this->template = $template;
         $this->variants = $variants;
         $this->name = $name;
+        $this->stepId = $stepId;
         $this->parentId = $parentId;
     }
 }

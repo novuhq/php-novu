@@ -74,6 +74,16 @@ class TopicSubscriptionResponseDto
     public ?array $preferences = null;
 
     /**
+     * Present when values were hidden or filtered.
+     *
+     * @var ?\novu\Models\Components\RedactionNoteDto $redaction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('redaction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\RedactionNoteDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?RedactionNoteDto $redaction = null;
+
+    /**
      * @param  string  $id
      * @param  string  $identifier
      * @param  string  $createdAt
@@ -81,9 +91,10 @@ class TopicSubscriptionResponseDto
      * @param  \novu\Models\Components\SubscriberDto  $subscriber
      * @param  ?array<string>  $contextKeys
      * @param  ?array<\novu\Models\Components\SubscriptionPreferenceDto>  $preferences
+     * @param  ?\novu\Models\Components\RedactionNoteDto  $redaction
      * @phpstan-pure
      */
-    public function __construct(string $id, string $identifier, string $createdAt, TopicResponseDto $topic, SubscriberDto $subscriber, ?array $contextKeys = null, ?array $preferences = null)
+    public function __construct(string $id, string $identifier, string $createdAt, TopicResponseDto $topic, SubscriberDto $subscriber, ?array $contextKeys = null, ?array $preferences = null, ?RedactionNoteDto $redaction = null)
     {
         $this->id = $id;
         $this->identifier = $identifier;
@@ -92,5 +103,6 @@ class TopicSubscriptionResponseDto
         $this->subscriber = $subscriber;
         $this->contextKeys = $contextKeys;
         $this->preferences = $preferences;
+        $this->redaction = $redaction;
     }
 }

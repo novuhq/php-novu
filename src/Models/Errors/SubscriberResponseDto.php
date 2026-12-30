@@ -191,6 +191,16 @@ class SubscriberResponseDto
     public string $updatedAt;
 
     /**
+     * Present when values were hidden or filtered.
+     *
+     * @var ?\novu\Models\Components\RedactionNoteDto $redaction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('redaction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\RedactionNoteDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?Components\RedactionNoteDto $redaction = null;
+
+    /**
      * @param  string  $subscriberId
      * @param  string  $organizationId
      * @param  string  $environmentId
@@ -201,6 +211,7 @@ class SubscriberResponseDto
      * @param  ?array<\novu\Models\Components\ChannelSettingsDto>  $channels
      * @param  ?array<string>  $topics
      * @param  ?float  $v
+     * @param  ?\novu\Models\Components\RedactionNoteDto  $redaction
      * @param  ?string  $firstName
      * @param  ?string  $lastName
      * @param  ?string  $email
@@ -213,7 +224,7 @@ class SubscriberResponseDto
      * @param  ?string  $timezone
      * @phpstan-pure
      */
-    public function __construct(string $subscriberId, string $organizationId, string $environmentId, bool $deleted, string $createdAt, string $updatedAt, ?string $id = null, ?array $channels = null, ?array $topics = null, ?float $v = null, ?string $firstName = null, ?string $lastName = null, ?string $email = null, ?string $phone = null, ?string $avatar = null, ?string $locale = null, ?bool $isOnline = null, ?string $lastOnlineAt = null, ?array $data = null, ?string $timezone = null)
+    public function __construct(string $subscriberId, string $organizationId, string $environmentId, bool $deleted, string $createdAt, string $updatedAt, ?string $id = null, ?array $channels = null, ?array $topics = null, ?float $v = null, ?Components\RedactionNoteDto $redaction = null, ?string $firstName = null, ?string $lastName = null, ?string $email = null, ?string $phone = null, ?string $avatar = null, ?string $locale = null, ?bool $isOnline = null, ?string $lastOnlineAt = null, ?array $data = null, ?string $timezone = null)
     {
         $this->id = $id;
         $this->firstName = $firstName;
@@ -235,6 +246,7 @@ class SubscriberResponseDto
         $this->deleted = $deleted;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
+        $this->redaction = $redaction;
     }
 
     public function toException(): SubscriberResponseDtoThrowable

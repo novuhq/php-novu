@@ -14,17 +14,30 @@ class UpdateAgentIntegrationRequestDto
     /**
      * The integration identifier this link should point to (not the internal document _id).
      *
-     * @var string $integrationIdentifier
+     * @var ?string $integrationIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('integrationIdentifier')]
-    public string $integrationIdentifier;
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $integrationIdentifier = null;
 
     /**
-     * @param  string  $integrationIdentifier
+     * Platform events Novu does not handle that are forwarded to the agent bridge. Available for agents connected through your own app.
+     *
+     * @var ?\novu\Models\Components\AgentIntegrationPlatformEventsDto $platformEvents
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('platformEvents')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\AgentIntegrationPlatformEventsDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?AgentIntegrationPlatformEventsDto $platformEvents = null;
+
+    /**
+     * @param  ?string  $integrationIdentifier
+     * @param  ?\novu\Models\Components\AgentIntegrationPlatformEventsDto  $platformEvents
      * @phpstan-pure
      */
-    public function __construct(string $integrationIdentifier)
+    public function __construct(?string $integrationIdentifier = null, ?AgentIntegrationPlatformEventsDto $platformEvents = null)
     {
         $this->integrationIdentifier = $integrationIdentifier;
+        $this->platformEvents = $platformEvents;
     }
 }

@@ -61,13 +61,8 @@ class Steps
      */
     public function generatePreview(Components\GeneratePreviewRequestDto $generatePreviewRequestDto, string $workflowId, string $stepId, ?string $idempotencyKey = null, ?Options $options = null): Operations\WorkflowControllerGeneratePreviewResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,
@@ -216,13 +211,8 @@ class Steps
      */
     public function retrieve(string $workflowId, string $stepId, ?string $idempotencyKey = null, ?Options $options = null): Operations\WorkflowControllerGetWorkflowStepDataResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 1000,
                 maxIntervalMs: 30000,

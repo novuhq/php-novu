@@ -37,6 +37,7 @@ class GetChannelConnectionResponseDto
     public WorkspaceDto $workspace;
 
     /**
+     * The connection auth. `accessToken` is returned in full to a secret key. Dashboard members who can manage integrations get it masked to its first and last characters; other members, OAuth apps and keyless environments get a run of "•" alone, and so does every caller for a connection to Novu’s demo Slack app. Send a masked value back on update to keep the stored auth.
      *
      * @var \novu\Models\Components\AuthDto $auth
      */
@@ -95,6 +96,16 @@ class GetChannelConnectionResponseDto
     public ?string $subscriberId;
 
     /**
+     * Present when values were hidden or filtered.
+     *
+     * @var ?\novu\Models\Components\RedactionNoteDto $redaction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('redaction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\RedactionNoteDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?RedactionNoteDto $redaction = null;
+
+    /**
      * @param  string  $identifier
      * @param  array<string>  $contextKeys
      * @param  \novu\Models\Components\WorkspaceDto  $workspace
@@ -105,9 +116,10 @@ class GetChannelConnectionResponseDto
      * @param  ?\novu\Models\Components\GetChannelConnectionResponseDtoProviderId  $providerId
      * @param  ?string  $integrationIdentifier
      * @param  ?string  $subscriberId
+     * @param  ?\novu\Models\Components\RedactionNoteDto  $redaction
      * @phpstan-pure
      */
-    public function __construct(string $identifier, array $contextKeys, WorkspaceDto $workspace, AuthDto $auth, string $createdAt, string $updatedAt, ?Channel $channel = null, ?GetChannelConnectionResponseDtoProviderId $providerId = null, ?string $integrationIdentifier = null, ?string $subscriberId = null)
+    public function __construct(string $identifier, array $contextKeys, WorkspaceDto $workspace, AuthDto $auth, string $createdAt, string $updatedAt, ?Channel $channel = null, ?GetChannelConnectionResponseDtoProviderId $providerId = null, ?string $integrationIdentifier = null, ?string $subscriberId = null, ?RedactionNoteDto $redaction = null)
     {
         $this->identifier = $identifier;
         $this->contextKeys = $contextKeys;
@@ -119,5 +131,6 @@ class GetChannelConnectionResponseDto
         $this->providerId = $providerId;
         $this->integrationIdentifier = $integrationIdentifier;
         $this->subscriberId = $subscriberId;
+        $this->redaction = $redaction;
     }
 }
