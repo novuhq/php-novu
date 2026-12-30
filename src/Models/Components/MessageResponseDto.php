@@ -289,6 +289,16 @@ class MessageResponseDto
     public ?array $contextKeys = null;
 
     /**
+     * Present when values were hidden or filtered.
+     *
+     * @var ?\novu\Models\Components\RedactionNoteDto $redaction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('redaction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\RedactionNoteDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?RedactionNoteDto $redaction = null;
+
+    /**
      * Template ID associated with the message
      *
      * @var ?string $templateId
@@ -357,13 +367,14 @@ class MessageResponseDto
      * @param  ?array<string, mixed>  $payload
      * @param  ?array<string, mixed>  $overrides
      * @param  ?array<string>  $contextKeys
+     * @param  ?\novu\Models\Components\RedactionNoteDto  $redaction
      * @param  ?string  $templateId
      * @param  ?string  $messageTemplateId
      * @param  array<\novu\Models\Components\EmailBlock>|string|null  $content
      * @param  ?string  $feedId
      * @phpstan-pure
      */
-    public function __construct(string $environmentId, string $organizationId, string $notificationId, string $subscriberId, string $createdAt, string $transactionId, ChannelTypeEnum $channel, bool $read, bool $seen, MessageCTA $cta, MessageStatusEnum $status, ?string $id = null, ?SubscriberResponseDto $subscriber = null, ?WorkflowResponse $template = null, ?string $templateIdentifier = null, ?array $deliveredAt = null, ?string $lastSeenDate = null, ?string $lastReadDate = null, ?string $subject = null, ?string $snoozedUntil = null, ?string $email = null, ?string $phone = null, ?string $directWebhookUrl = null, ?string $providerId = null, ?array $deviceTokens = null, ?string $title = null, ?string $errorId = null, ?string $errorText = null, ?array $payload = null, ?array $overrides = null, ?array $contextKeys = null, ?string $templateId = null, ?string $messageTemplateId = null, array|string|null $content = null, ?string $feedId = null)
+    public function __construct(string $environmentId, string $organizationId, string $notificationId, string $subscriberId, string $createdAt, string $transactionId, ChannelTypeEnum $channel, bool $read, bool $seen, MessageCTA $cta, MessageStatusEnum $status, ?string $id = null, ?SubscriberResponseDto $subscriber = null, ?WorkflowResponse $template = null, ?string $templateIdentifier = null, ?array $deliveredAt = null, ?string $lastSeenDate = null, ?string $lastReadDate = null, ?string $subject = null, ?string $snoozedUntil = null, ?string $email = null, ?string $phone = null, ?string $directWebhookUrl = null, ?string $providerId = null, ?array $deviceTokens = null, ?string $title = null, ?string $errorId = null, ?string $errorText = null, ?array $payload = null, ?array $overrides = null, ?array $contextKeys = null, ?RedactionNoteDto $redaction = null, ?string $templateId = null, ?string $messageTemplateId = null, array|string|null $content = null, ?string $feedId = null)
     {
         $this->environmentId = $environmentId;
         $this->organizationId = $organizationId;
@@ -396,6 +407,7 @@ class MessageResponseDto
         $this->payload = $payload;
         $this->overrides = $overrides;
         $this->contextKeys = $contextKeys;
+        $this->redaction = $redaction;
         $this->templateId = $templateId;
         $this->messageTemplateId = $messageTemplateId;
         $this->content = $content;

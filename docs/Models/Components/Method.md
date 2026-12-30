@@ -1,12 +1,14 @@
 # Method
 
-Optional HTTP method override for this webhook. Defaults to the integration-level method.
+HTTP method sent to the platform.
 
 
 ## Values
 
-| Name    | Value   |
-| ------- | ------- |
-| `Post`  | POST    |
-| `Put`   | PUT     |
-| `Patch` | PATCH   |
+| Name     | Value    |
+| -------- | -------- |
+| `Get`    | GET      |
+| `Post`   | POST     |
+| `Put`    | PUT      |
+| `Patch`  | PATCH    |
+| `Delete` | DELETE   |

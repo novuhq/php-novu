@@ -183,6 +183,16 @@ class NotificationFeedItemDto
     public ?array $overrides = null;
 
     /**
+     * Present when values were hidden or filtered.
+     *
+     * @var ?\novu\Models\Components\RedactionNoteDto $redaction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('redaction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\RedactionNoteDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?RedactionNoteDto $redaction = null;
+
+    /**
      * Identifier for the feed associated with the notification.
      *
      * @var ?string $feedId
@@ -287,6 +297,7 @@ class NotificationFeedItemDto
      * @param  ?\novu\Models\Components\SubscriberFeedResponseDto  $subscriber
      * @param  ?array<string, mixed>  $payload
      * @param  ?array<string, mixed>  $overrides
+     * @param  ?\novu\Models\Components\RedactionNoteDto  $redaction
      * @param  ?string  $feedId
      * @param  ?\DateTime  $createdAt
      * @param  ?\DateTime  $updatedAt
@@ -298,7 +309,7 @@ class NotificationFeedItemDto
      * @param  ?array<string>  $tags
      * @phpstan-pure
      */
-    public function __construct(string $id, string $templateId, string $environmentId, string $organizationId, string $notificationId, string $subscriberId, string $jobId, string $transactionId, string $content, ChannelTypeEnum $channel, bool $read, bool $seen, bool $archived, MessageCTA $cta, NotificationFeedItemDtoStatus $status, ?string $messageTemplateId = null, ?ActorFeedItemDto $actor = null, ?SubscriberFeedResponseDto $subscriber = null, ?array $payload = null, ?array $overrides = null, ?string $feedId = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?string $templateIdentifier = null, ?string $providerId = null, ?string $subject = null, ?array $deviceTokens = null, ?array $data = null, ?array $tags = null)
+    public function __construct(string $id, string $templateId, string $environmentId, string $organizationId, string $notificationId, string $subscriberId, string $jobId, string $transactionId, string $content, ChannelTypeEnum $channel, bool $read, bool $seen, bool $archived, MessageCTA $cta, NotificationFeedItemDtoStatus $status, ?string $messageTemplateId = null, ?ActorFeedItemDto $actor = null, ?SubscriberFeedResponseDto $subscriber = null, ?array $payload = null, ?array $overrides = null, ?RedactionNoteDto $redaction = null, ?string $feedId = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?string $templateIdentifier = null, ?string $providerId = null, ?string $subject = null, ?array $deviceTokens = null, ?array $data = null, ?array $tags = null)
     {
         $this->id = $id;
         $this->templateId = $templateId;
@@ -320,6 +331,7 @@ class NotificationFeedItemDto
         $this->subscriber = $subscriber;
         $this->payload = $payload;
         $this->overrides = $overrides;
+        $this->redaction = $redaction;
         $this->feedId = $feedId;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;

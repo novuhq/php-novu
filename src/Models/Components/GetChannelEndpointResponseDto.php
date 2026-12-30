@@ -38,7 +38,7 @@ class GetChannelEndpointResponseDto
     public GetChannelEndpointResponseDtoType $type;
 
     /**
-     * Endpoint data specific to the channel type
+     * Endpoint data specific to the channel type. Secret fields (a PagerDuty routing key, an Opsgenie API key, a Grafana OnCall url and auth token, a tool webhook url and header values) are returned in full to a secret key. Dashboard members who can manage integrations get them masked to their first and last characters; other members, OAuth apps and keyless environments get a run of "•" alone. Send a masked value back on update to keep the stored secret; with a new url, send header values and the auth token again in full.
      *
      * @var \novu\Models\Components\SlackChannelEndpointDto|\novu\Models\Components\SlackUserEndpointDto|\novu\Models\Components\WebhookEndpointDto|\novu\Models\Components\PhoneEndpointDto|\novu\Models\Components\MsTeamsChannelEndpointDto|\novu\Models\Components\MsTeamsUserEndpointDto|\novu\Models\Components\TelegramChatEndpointDto|\novu\Models\Components\WebexRoomEndpointDto|\novu\Models\Components\WebexPersonEndpointDto|\novu\Models\Components\LineUserEndpointDto|\novu\Models\Components\PagerDutyServiceEndpointDto|\novu\Models\Components\OpsgenieIntegrationEndpointDto|\novu\Models\Components\GrafanaOnCallIntegrationEndpointDto|\novu\Models\Components\ToolWebhookEndpointDto $endpoint
      */
@@ -105,6 +105,16 @@ class GetChannelEndpointResponseDto
     public ?string $subscriberId;
 
     /**
+     * Present when values were hidden or filtered.
+     *
+     * @var ?\novu\Models\Components\RedactionNoteDto $redaction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('redaction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\novu\Models\Components\RedactionNoteDto|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?RedactionNoteDto $redaction = null;
+
+    /**
      * @param  string  $identifier
      * @param  array<string>  $contextKeys
      * @param  \novu\Models\Components\GetChannelEndpointResponseDtoType  $type
@@ -116,9 +126,10 @@ class GetChannelEndpointResponseDto
      * @param  ?string  $integrationIdentifier
      * @param  ?string  $connectionIdentifier
      * @param  ?string  $subscriberId
+     * @param  ?\novu\Models\Components\RedactionNoteDto  $redaction
      * @phpstan-pure
      */
-    public function __construct(string $identifier, array $contextKeys, GetChannelEndpointResponseDtoType $type, SlackChannelEndpointDto|SlackUserEndpointDto|WebhookEndpointDto|PhoneEndpointDto|MsTeamsChannelEndpointDto|MsTeamsUserEndpointDto|TelegramChatEndpointDto|WebexRoomEndpointDto|WebexPersonEndpointDto|LineUserEndpointDto|PagerDutyServiceEndpointDto|OpsgenieIntegrationEndpointDto|GrafanaOnCallIntegrationEndpointDto|ToolWebhookEndpointDto $endpoint, string $createdAt, string $updatedAt, ?GetChannelEndpointResponseDtoChannel $channel = null, ?GetChannelEndpointResponseDtoProviderId $providerId = null, ?string $integrationIdentifier = null, ?string $connectionIdentifier = null, ?string $subscriberId = null)
+    public function __construct(string $identifier, array $contextKeys, GetChannelEndpointResponseDtoType $type, SlackChannelEndpointDto|SlackUserEndpointDto|WebhookEndpointDto|PhoneEndpointDto|MsTeamsChannelEndpointDto|MsTeamsUserEndpointDto|TelegramChatEndpointDto|WebexRoomEndpointDto|WebexPersonEndpointDto|LineUserEndpointDto|PagerDutyServiceEndpointDto|OpsgenieIntegrationEndpointDto|GrafanaOnCallIntegrationEndpointDto|ToolWebhookEndpointDto $endpoint, string $createdAt, string $updatedAt, ?GetChannelEndpointResponseDtoChannel $channel = null, ?GetChannelEndpointResponseDtoProviderId $providerId = null, ?string $integrationIdentifier = null, ?string $connectionIdentifier = null, ?string $subscriberId = null, ?RedactionNoteDto $redaction = null)
     {
         $this->identifier = $identifier;
         $this->contextKeys = $contextKeys;
@@ -131,5 +142,6 @@ class GetChannelEndpointResponseDto
         $this->integrationIdentifier = $integrationIdentifier;
         $this->connectionIdentifier = $connectionIdentifier;
         $this->subscriberId = $subscriberId;
+        $this->redaction = $redaction;
     }
 }

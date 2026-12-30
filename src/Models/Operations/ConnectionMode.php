@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace novu\Models\Operations;
 
 
-/** Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both. */
+/** Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set. */
 enum ConnectionMode: string
 {
     case Subscriber = 'subscriber';

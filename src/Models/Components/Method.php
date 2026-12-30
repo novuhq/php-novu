@@ -9,10 +9,12 @@ declare(strict_types=1);
 namespace novu\Models\Components;
 
 
-/** Optional HTTP method override for this webhook. Defaults to the integration-level method. */
+/** HTTP method sent to the platform. */
 enum Method: string
 {
+    case Get = 'GET';
     case Post = 'POST';
     case Put = 'PUT';
     case Patch = 'PATCH';
+    case Delete = 'DELETE';
 }
